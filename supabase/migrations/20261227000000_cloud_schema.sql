@@ -180,9 +180,11 @@ create policy "profiles are readable by signed-in users" on public.profiles
 
 alter table public.books enable row level security;
 drop policy if exists "read books you own or belong to" on public.books;
+-- owner_id is checked directly so INSERT ... RETURNING sees the new row immediately
+-- (book_role() is STABLE and cannot see rows created by the same statement).
 create policy "read books you own or belong to" on public.books
   for select to authenticated
-  using (public.book_role(id) is not null);
+  using (owner_id = auth.uid() or public.book_role(id) is not null);
 
 drop policy if exists "create own books" on public.books;
 create policy "create own books" on public.books
@@ -296,6 +298,7 @@ language plpgsql
 security definer
 set search_path = public
 as $$
+#variable_conflict use_column
 declare
   v_uid uuid := auth.uid();
   v_ident text := lower(btrim(coalesce(p_identifier, '')));
