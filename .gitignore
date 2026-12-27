@@ -1,0 +1,13 @@
+data/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.supabase/
+supabase/.temp/
+supabase/functions/.env
+Initial Prompt.txt
+client_secret_*.json
+*tokens*.txt
+.env
+.env.*

@@ -1,0 +1,13 @@
+{
+  "name": "simultaneous-project-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight local web app for tracking simultaneous projects with a spreadsheet editor and Gantt chart.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

@@ -1,0 +1,6 @@
+project_id = "simultaneous-project-tracker"
+
+[functions.admin-users]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/admin-users/index.ts"
